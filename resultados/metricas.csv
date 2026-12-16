@@ -1,0 +1,7 @@
+experimento,descripcion,modelo,imgsz,clases,epocas,mejor_epoca,precision,recall,mAP50,mAP50_95,inferencia_ms,entrenamiento_min
+y11_original,Imagen completa,yolo11n.pt,640,5,100,88,0.0,0.0,0.0,0.0,3.75,3.94
+y11_remap,"Imagen completa, 1 clase",yolo11n.pt,640,1,100,1,0.0,0.0,0.0,0.0,3.5,3.99
+y11_roi,ROI,yolo11n.pt,1024,5,100,80,0.7867,0.3577,0.3401,0.1183,4.16,8.60
+y11_roi_remap,"ROI, 1 clase",yolo11n.pt,1024,1,100,91,0.5424,0.2687,0.2547,0.0944,4.09,8.27
+y11_roi_1344,"ROI, 1344 px",yolo11n.pt,1344,5,94,64,0.4914,0.4264,0.4265,0.1234,6.51,13.80
+y26_roi_1344,"ROI, 1344 px, YOLO26",yolo26n.pt,1344,5,46,16,0.5359,0.2714,0.301,0.1007,5.67,8.35

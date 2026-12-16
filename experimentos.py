@@ -35,12 +35,12 @@ def cargar_config(ruta):
     experimentos = []
     for exp in cfg["experimentos"]:
         params = {**comun, **{k: v for k, v in exp.items()
-                              if k not in ("nombre", "descripcion", "modelo", "datos")}}
+                              if k not in ("nombre", "descripcion", "modelo", "data")}}
         experimentos.append({
             "nombre": exp["nombre"],
             "descripcion": exp.get("descripcion", ""),
             "modelo": exp["modelo"],
-            "datos": str((BASE / exp["datos"]).resolve()),
+            "data": str((BASE / exp["data"]).resolve()),
             "params": params,
         })
     return experimentos
@@ -51,7 +51,7 @@ def entrenar(exp):
     print(f"\n>>> Entrenando {exp['nombre']}  ({exp['modelo']}, imgsz={exp['params'].get('imgsz')})")
     inicio = time.perf_counter()
     YOLO(exp["modelo"]).train(
-        data=exp["datos"],
+        data=exp["data"],
         project=str(RUNS),
         name=exp["nombre"],
         exist_ok=True,
@@ -86,7 +86,7 @@ def evaluar(exp):
     print(f"\n>>> Evaluando {exp['nombre']} en test")
     p = exp["params"]
     m = YOLO(str(pesos)).val(
-        data=exp["datos"],
+        data=exp["data"],
         split="test",
         imgsz=p.get("imgsz", 640),
         batch=p.get("batch", 16),

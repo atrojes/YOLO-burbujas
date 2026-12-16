@@ -6,7 +6,7 @@ runs/
 *.pt
 
 # Graphs
-resultados/graphs/
+resultados/visualizaciones/
 
 # Python / environments
 .venv/

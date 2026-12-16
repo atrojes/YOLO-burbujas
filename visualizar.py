@@ -18,7 +18,7 @@
 #   python visualizar.py --exp y11_5clases_roi_1344 --n 10 --conf 0.15
 #   python visualizar.py --exp y11_5clases_roi_1344 --todas
 #
-# Salida: resultados/visualizaciones/<exp>/
+# Salida: resultados/visualizaciones/<exp>_conf<umbral>/
 #   <imagen>.png          una figura por imagen
 #   resumen.csv           aciertos / fallos / falsas por imagen
 # ============================================================
@@ -56,7 +56,7 @@ def config_experimento(nombre, ruta_config):
     for exp in cfg["experimentos"]:
         if exp["nombre"] == nombre:
             return {
-                "datos": (BASE / exp["datos"]).resolve(),
+                "data": (BASE / exp["data"]).resolve(),
                 "imgsz": exp.get("imgsz", comun.get("imgsz", 640)),
                 "device": exp.get("device", comun.get("device", 0)),
             }
@@ -230,7 +230,7 @@ def main():
     if not pesos.exists():
         raise SystemExit(f"No existe {pesos}")
 
-    carpeta_img, carpeta_lbl, nombres = carpetas_split(exp["datos"], args.split)
+    carpeta_img, carpeta_lbl, nombres = carpetas_split(exp["data"], args.split)
     imagenes = sorted(p for p in carpeta_img.iterdir() if p.suffix.lower() in EXTENSIONES)
 
     # Primero las imágenes con defectos reales, luego las demás.
@@ -243,7 +243,8 @@ def main():
     if not args.todas:
         imagenes = imagenes[:args.n]
 
-    salida = RESULTADOS / "visualizaciones" / args.exp
+    # Una carpeta por umbral para poder comparar sin sobrescribir.
+    salida = RESULTADOS / "visualizaciones" / f"{args.exp}_conf{args.conf:g}"
     salida.mkdir(parents=True, exist_ok=True)
     modelo = YOLO(str(pesos))
 
