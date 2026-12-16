@@ -1,0 +1,58 @@
+# ============================================================
+# Experimentos del proyecto.
+#
+# Cada experimento se entrena una sola vez: si ya existe
+# runs/<nombre>/weights/best.pt, se salta el entrenamiento (--forzar para repetirlo).
+# La evaluación en test se repite siempre.
+# ============================================================
+
+# Parámetros comunes a todos los experimentos.
+comun:
+  epochs: 100
+  patience: 30
+  batch: 16
+  device: 0
+  seed: 0
+  deterministic: true
+  workers: 4
+
+experimentos:
+  - nombre: y11_original
+    descripcion: "Imagen completa"
+    modelo: yolo11n.pt
+    data: data/botellas_original/data.yaml
+    imgsz: 640
+
+  - nombre: y11_remap
+    descripcion: "Imagen completa, 1 clase"
+    modelo: yolo11n.pt
+    data: data/botellas_remap/data.yaml
+    imgsz: 640
+
+  - nombre: y11_roi
+    descripcion: "ROI"
+    modelo: yolo11n.pt
+    data: data/botellas_roi_original/data.yaml
+    imgsz: 1024
+    batch: 8
+
+  - nombre: y11_roi_remap
+    descripcion: "ROI, 1 clase"
+    modelo: yolo11n.pt
+    data: data/botellas_roi_remap/data.yaml
+    imgsz: 1024
+    batch: 8
+
+  - nombre: y11_roi_1344
+    descripcion: "ROI, 1344 px"
+    modelo: yolo11n.pt
+    data: data/botellas_roi_original/data.yaml
+    imgsz: 1344
+    batch: 4
+
+  - nombre: y26_roi_1344
+    descripcion: "ROI, 1344 px, YOLO26"
+    modelo: yolo26n.pt
+    data: data/botellas_roi_original/data.yaml
+    imgsz: 1344
+    batch: 4

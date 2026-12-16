@@ -1,0 +1,18 @@
+# Datasets (downloaded from Roboflow; check README)
+data/
+
+# Training and weights
+runs/
+*.pt
+
+# Graphs
+resultados/graphs/
+
+# Python / environments
+.venv/
+__pycache__/
+*.pyc
+
+# Nix
+result
+result-*
