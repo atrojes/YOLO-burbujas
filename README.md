@@ -9,9 +9,9 @@ Roboflow, *Bottle Inspection* v4 (formato YOLOv11): 544 imágenes de 2046×2046,
 Se coloca en `data/botellas_original`. Las variantes se generan con:
 
 ```bash
-python recortar_roi.py    datos/botellas_original     data/botellas_roi_original 0.05
-python remapear_clases.py datos/botellas_original     datos/botellas_remap
-python remapear_clases.py datos/botellas_roi_original datos/botellas_roi_remap
+python recortar_roi.py    data/botellas_original     data/botellas_roi_original 0.05
+python remapear_clases.py data/botellas_original     data/botellas_remap
+python remapear_clases.py data/botellas_roi_original data/botellas_roi_remap
 ```
 
 ## Entorno
