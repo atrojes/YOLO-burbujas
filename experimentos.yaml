@@ -9,7 +9,7 @@
 # Parámetros comunes a todos los experimentos.
 comun:
   epochs: 100
-  patience: 100
+  patience: 30
   batch: 16
   device: 0
   seed: 0
