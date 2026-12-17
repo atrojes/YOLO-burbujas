@@ -124,13 +124,18 @@ def grafica_metricas(filas, colores):
 
 
 def grafica_por_clase(filas, por_clase, colores):
-    multiclase = [f for f in filas if int(float(f.get("clases", 1))) > 1]
+    # Solo experimentos multiclase que hayan detectado algo
+    # (un modelo con todo a 0 no aporta nada a esta gráfica).
+    con_resultado = {p["experimento"] for p in por_clase if (numero(p["mAP50"]) or 0) > 0}
+    multiclase = [f for f in filas
+                  if int(float(f.get("clases", 1))) > 1 and f["experimento"] in con_resultado]
     if not multiclase:
         return None
 
+    nombres_multiclase = {f["experimento"] for f in multiclase}
     clases = []
     for fila in por_clase:
-        if fila["clase"] not in clases:
+        if fila["experimento"] in nombres_multiclase and fila["clase"] not in clases:
             clases.append(fila["clase"])
 
     valores = {(f["experimento"], f["clase"]): numero(f["mAP50"]) for f in por_clase}

@@ -9,7 +9,7 @@
 # Parámetros comunes a todos los experimentos.
 comun:
   epochs: 100
-  patience: 30
+  patience: 100
   batch: 16
   device: 0
   seed: 0
@@ -28,6 +28,13 @@ experimentos:
     modelo: yolo11n.pt
     data: data/botellas_remap/data.yaml
     imgsz: 640
+
+  - nombre: y11_roi_640
+    descripcion: "ROI con imgsz = 640"
+    modelo: yolo11n.pt
+    data: data/botellas_roi_original/data.yaml
+    imgsz: 640
+    batch: 8
 
   - nombre: y11_roi
     descripcion: "ROI"

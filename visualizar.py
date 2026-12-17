@@ -17,6 +17,7 @@
 #   python visualizar.py --exp y11_5clases_roi_1344
 #   python visualizar.py --exp y11_5clases_roi_1344 --n 10 --conf 0.15
 #   python visualizar.py --exp y11_5clases_roi_1344 --todas
+#   python visualizar.py --exp y11_5clases_roi_1344 --imagen 2_C_2_0_1_2
 #
 # Salida: resultados/visualizaciones/<exp>_conf<umbral>/
 #   <imagen>.png          una figura por imagen
@@ -220,6 +221,8 @@ def main():
     parser.add_argument("--split", default="test", choices=["train", "val", "test"])
     parser.add_argument("--n", type=int, default=6, help="número de imágenes")
     parser.add_argument("--todas", action="store_true", help="todas las imágenes del split")
+    parser.add_argument("--imagen", nargs="+",
+                        help="imágenes concretas: basta con parte del nombre (sin el hash de Roboflow)")
     parser.add_argument("--conf", type=float, default=0.25, help="umbral de confianza")
     parser.add_argument("--iou", type=float, default=0.3, help="IoU mínimo para contar acierto")
     parser.add_argument("--max-zoom", type=int, default=12)
@@ -240,7 +243,17 @@ def main():
 
     imagenes = [p for p in imagenes if tiene_defectos(p)] + \
                [p for p in imagenes if not tiene_defectos(p)]
-    if not args.todas:
+    if args.imagen:
+        elegidas = []
+        for parte in args.imagen:
+            coincidencias = [p for p in imagenes if parte in p.name]
+            if not coincidencias:
+                raise SystemExit(f"Ninguna imagen de {args.split} contiene '{parte}'")
+            if len(coincidencias) > 1:
+                print(f"AVISO: '{parte}' coincide con {len(coincidencias)} imágenes; se usan todas")
+            elegidas += [p for p in coincidencias if p not in elegidas]
+        imagenes = elegidas
+    elif not args.todas:
         imagenes = imagenes[:args.n]
 
     # Una carpeta por umbral para poder comparar sin sobrescribir.
